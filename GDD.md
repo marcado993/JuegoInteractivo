@@ -2,7 +2,7 @@
 
 **Versión 1.0 · 30 de noviembre de 2026 · Curso 2026B-Sof-Jueg-Gr3**
 
-![Portada de NOOB SWARM: la nave del Noob se enfrenta al Rey Ladrillo y su horda](docs/portada.png)
+![Portada de NOOB SWARM: la nave del Noob se enfrenta al enjambre de ladrillos corruptos](docs/arte/portada.jpg)
 
 ## Índice
 
@@ -23,11 +23,12 @@
 | **Título** | NOOB SWARM |
 | **Integrante y roles** | Luis Guerrero: diseño, programación, narrativa, arte y audio (proyecto individual) |
 | **Género** | Shooter de arena 2D con vista cenital, disparo automático y progresión persistente |
-| **Plataforma** | Web HTML5 en escritorio y celular (GitHub Pages; itch.io previsto) |
+| **Plataforma** | Web HTML5 en escritorio y celular (GitHub Pages e itch.io) |
 | **Público objetivo** | De 10 años en adelante. Jugadores casuales de juegos de bloques que buscan partidas de 3 a 10 minutos; estudiantes de software |
 | **Estilo visual** | 2D vectorial de juguete: ladrillos con tachuelas, colores planos y contorno grueso |
 | **Controles** | Teclado o pantalla táctil |
 | **Jugar** | https://marcado993.github.io/JuegoInteractivo/naves/ |
+| **Página en itch.io** | https://marcado993.itch.io/noob-swarm |
 | **Código** | https://github.com/marcado993/JuegoInteractivo |
 
 ### Elevator pitch
@@ -134,11 +135,15 @@ flowchart LR
 
 ### Premisa
 
+![El Maestro Brick pulsa DEPLOY y nace el Glitch](docs/arte/deploy.jpg)
+
 La **Baseplate Galáctica** era un universo de ladrillos perfecto, construido por el Maestro Brick. Un viernes a las 5:59 de la tarde, el Maestro pulsó DEPLOY sin probar nada (“funciona en mi computadora”). De ese error nació el **Glitch**, que corrompe cada ladrillo, le pinta una cara de enojado y lo multiplica. El propio Maestro quedó atrapado y se convirtió en el **Rey Ladrillo**.
 
 La Academia de Pilotos Debug cayó y los veteranos se rindieron porque querían ganar a la primera. Solo queda un alumno en el hangar: **el Noob**, el peor de su promoción, con una nave de ladrillos y una idea simple: fallar, aprender, mejorar y volver a intentarlo. La biblia completa está en [`naves/LORE.md`](naves/LORE.md).
 
 ### Protagonista y apoyos
+
+![El Noob y la Capitana Compila en el hangar de la Academia](docs/arte/personajes.jpg)
 
 | Personaje | Rol | Motivación | Qué hace en el juego |
 |---|---|---|---|
@@ -159,7 +164,9 @@ Todos aparecen entre 520 y 640 px de la nave, con 0,4 s de gracia sin causar da�
 
 **Jefe, el Rey Ladrillo** (cada 5 olas): vida 40 + 6n, velocidad 55 + 2n. Avanza hasta 220 px de la nave. Cada 2,4 s lanza 12 balas en círculo (rotando el ángulo) y cada 1,6 s una triple dirigida; cada bala quita 12. Al caer suelta 14 monedas de valor 15 + n.
 
-![El Rey Ladrillo con su barra de vida](docs/capturas/03-jefe.png)
+| Concepto | En el juego |
+|---|---|
+| ![Arte conceptual del Rey Ladrillo](docs/arte/rey.jpg) | ![El Rey Ladrillo con su barra de vida](docs/capturas/03-jefe.png) |
 
 ### Resonancia ludonarrativa
 
@@ -227,10 +234,12 @@ El juego usa **una sola arena** de 2400 × 1800 px. Cada mundo cambia el color d
 
 ### Moodboard
 
-| Portada y héroe | Villano | Mundo y personajes |
+| Héroe y acción | Villano | Origen del conflicto |
 |---|---|---|
-| ![Ilustración de portada con la nave del Noob frente al Rey Ladrillo](docs/portada.png) | ![Jefe de ladrillos en plena partida](docs/capturas/03-jefe.png) | ![Personajes y naves de la Flota Debug](docs/capturas/09-personajes.png) |
-| Amarillo y rojo sobre noche violeta: héroe pequeño contra villano enorme | Silueta grande, corona amarilla y balas rosas: peligro claro en pantalla | Una cara cuadrada y un color por personaje: identidad sin detalle fino |
+| ![Referencia: la nave azul del Noob rodeada de ladrillos enojados](docs/arte/portada.jpg) | ![Referencia: el Rey Ladrillo entre fallos digitales morados](docs/arte/rey.jpg) | ![Referencia: la grieta morada del Glitch en la sala de control](docs/arte/deploy.jpg) |
+| Azul contra una horda cálida: el héroe se distingue siempre | Silueta enorme, corona dorada y morado de corrupción: peligro | Atardecer cálido roto por morado: el error invade lo que funcionaba |
+
+Imágenes de referencia generadas con Google Gemini (IA). Dentro del juego el arte se dibuja por código.
 
 ![Partida: la nave esquiva enemigos y recoge monedas](docs/capturas/02-partida.png)
 
@@ -300,9 +309,9 @@ flowchart TD
 | Audio | WebAudio: efectos y secuenciador propios |
 | Guardado | `localStorage` del navegador |
 | Repositorio | GitHub: `marcado993/JuegoInteractivo` |
-| Publicación | GitHub Pages (en línea) e itch.io (pendiente) |
-| CI/CD | GitHub Actions con butler (borrador, falta la cuenta y el secreto) |
-| Asistencia | Claude (Anthropic) como ayuda de programación y redacción |
+| Publicación | GitHub Pages e itch.io |
+| CI/CD | GitHub Actions con butler (revisa el juego en cada push; publica en itch.io al guardar la API key) |
+| Asistencia con IA | Claude (Anthropic) como ayuda de programación y redacción; Google Gemini para las ilustraciones de referencia |
 
 ### Matriz MoSCoW
 
@@ -310,7 +319,8 @@ flowchart TD
 |---|---|---|
 | **Must have** | Movimiento y dash, disparo automático, cuatro enemigos, jefe, 25 olas, victoria y derrota, HUD, Fábrica, guardado, pausa | Implementado |
 | **Must have** | Página web del juego y publicación en GitHub Pages | Implementado |
-| **Should have** | Página en itch.io y publicación automática | Pendiente |
+| **Should have** | Página del juego en itch.io | Implementado |
+| **Should have** | Publicación automática en itch.io (falta la API key) | Pendiente |
 | **Should have** | Ajuste de dificultad con pruebas de jugadores | Pendiente |
 | **Should have** | Control de volumen y opción para reducir sacudidas | Pendiente |
 | **Could have** | Un patrón de ataque distinto para cada jefe | Futuro |
@@ -324,7 +334,8 @@ flowchart TD
 | 4 nov | NOOB SWARM: naves, enemigos, jefe y Fábrica | Hecho |
 | 18 nov | Lore completo, landing page y diapositivas del taller T.05 | Hecho |
 | 30 nov | GDD, pausa y condición de victoria | Hecho |
-| Siguiente | Pruebas con jugadores, itch.io y CI/CD | Pendiente |
+| 30 nov | Página del juego en itch.io | Hecho |
+| Siguiente | Pruebas con jugadores y publicación automática | Pendiente |
 
 ### Riesgos
 
@@ -332,4 +343,4 @@ flowchart TD
 |---|---|---|
 | La dificultad no se ha probado con suficientes personas | Frustración o aburrimiento | Observar a cinco jugadores y ajustar fórmulas de oleada |
 | Muchos enemigos en celulares modestos | Caídas de rendimiento | Tope de 60 enemigos; reducirlo si hace falta |
-| Dependencia del CDN | El juego no carga sin conexión | Incluir Phaser en el repositorio antes de publicar en itch.io |
+| Dependencia del CDN | El juego no carga sin conexión o si el CDN falla | Incluir Phaser en el repositorio |

@@ -8,7 +8,7 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="NOOB SWARM">
     <meta property="og:description" content="Un piloto noob debe frenar al enjambre de Ladrillos Corruptos antes de que el Rey Ladrillo convierta la galaxia en un error 404.">
-    <meta property="og:image" content="https://marcado993.github.io/JuegoInteractivo/docs/portada.png">
+    <meta property="og:image" content="https://marcado993.github.io/JuegoInteractivo/docs/arte/portada.jpg">
     <meta name="theme-color" content="#0b1030">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;700&display=swap">
@@ -127,8 +127,9 @@
         .ladrillo svg { display: block; margin: 0 0 .75rem; }
         .cita { margin: 1.5rem 0 0; padding: 1rem 1.25rem; border-left: 6px solid var(--cian); background: #4fc3f714; border-radius: 0 12px 12px 0; font-size: 1.15rem; max-width: 60ch; }
         .cita cite { display: block; margin-top: .35rem; color: var(--cian); font-size: .95rem; font-style: normal; font-weight: 700; }
-        .galeria { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-top: 2rem; }
+        .galeria { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); margin-top: 2rem; }
         figure { margin: 0; }
+        .arte { width: 100%; max-width: 860px; margin: 1.5rem auto; border: 4px solid var(--borde); border-radius: 18px; box-shadow: 0 10px 0 var(--borde), 0 0 50px #7c4dff33; }
         figure img { border: 3px solid var(--borde); border-radius: 12px; box-shadow: 0 6px 0 var(--borde); }
         figcaption { margin-top: .6rem; color: var(--suave); font-size: .95rem; }
         .fondo-alterno { background: #0a0e2acc; border-block: 3px solid var(--borde); }
@@ -188,10 +189,10 @@
                 <p class="logline">Un piloto noob, armado con una nave hecha de ladrillos, debe frenar al enjambre de Ladrillos Corruptos antes de que el Rey Ladrillo convierta toda la galaxia en un error 404.</p>
                 <div class="jugar-caja">
                     <a class="jugar" href="naves/">JUGAR</a>
-                    <p class="nota">Gratis · en tu navegador · teclado o pantalla táctil</p>
+                    <p class="nota">Gratis · en tu navegador · teclado o pantalla táctil · también en <a href="https://marcado993.itch.io/noob-swarm">itch.io</a></p>
                 </div>
             </div>
-            <img class="captura" src="imagenes/partida.png" width="800" height="600" alt="Captura del juego: una nave roja de ladrillos dispara a una horda de ladrillos rojos con cara de enojados, artilleros verdes y un tanque naranja.">
+            <img class="captura" src="docs/arte/portada.jpg" width="1600" height="893" alt="Ilustración: la nave azul del Noob, con su piloto de cabeza cúbica amarilla, rodeada de ladrillos de colores con cara de enojados.">
         </div>
     </header>
 
@@ -200,9 +201,11 @@
             <div class="contenedor">
                 <p class="etiqueta-seccion">El alma del juego</p>
                 <h2>El Gran Deploy del Viernes</h2>
+                <img class="arte" src="docs/arte/deploy.jpg" width="1600" height="893" loading="lazy" alt="El Maestro Brick pulsa un botón rojo gigante y una grieta morada empieza a corromper los bloques de la sala de control.">
                 <p class="parrafo">La <strong>Baseplate Galáctica</strong> era un universo perfecto, construido ladrillo a ladrillo por el Maestro Brick. Un viernes a las 5:59 de la tarde, el Maestro pulsó <strong>DEPLOY</strong> sin probar nada. «Funciona en mi computadora», dijo.</p>
                 <p class="parrafo">Así nació el <strong>Glitch</strong>, un error que corrompe cada ladrillo y le pinta una cara de enojado. El Maestro quedó atrapado en la infección y se transformó en el <strong>Rey Ladrillo</strong>. La Academia de Pilotos Debug cayó y los veteranos se rindieron, porque querían ganar a la primera.</p>
                 <p class="parrafo">Solo queda un alumno en el hangar: <strong>el Noob</strong>, el peor de su promoción. Tiene una nave de ladrillos y una idea simple: fallar, aprender, mejorar y volver a intentarlo.</p>
+                <img class="arte" src="docs/arte/personajes.jpg" width="1600" height="893" loading="lazy" alt="El Noob levanta el pulgar junto a la Capitana Compila, un holograma azul con lentes, en un hangar de naves de bloques.">
 
                 <div class="rejilla">
                     <article class="ladrillo">
@@ -243,6 +246,7 @@
                     <article class="ladrillo"><h3>Sin instalar nada</h3><p>Funciona en el navegador, con teclado o con la pantalla táctil de tu celular.</p></article>
                 </div>
                 <div class="galeria">
+                    <figure><img src="imagenes/partida.png" width="800" height="600" loading="lazy" alt="Captura del juego: la nave dispara a una horda de ladrillos rojos, artilleros verdes y un tanque naranja."><figcaption>Así se juega: esquiva y deja que la nave dispare.</figcaption></figure>
                     <figure><img src="imagenes/jefe.png" width="800" height="600" loading="lazy" alt="El Rey Ladrillo 1.0, un jefe rojo con corona dorada, con su barra de vida arriba."><figcaption>Cada 5 olas llega el Rey Ladrillo.</figcaption></figure>
                     <figure><img src="imagenes/fabrica.png" width="800" height="600" loading="lazy" alt="La Fábrica: cinco mejoras con su precio y seis naves de ladrillos para elegir."><figcaption>La Fábrica Automática: mejoras y naves.</figcaption></figure>
                     <figure><img src="imagenes/personajes.png" width="800" height="600" loading="lazy" alt="Pantalla de personajes dentro del juego: el Noob, la Capitana Compila y la Fábrica Automática."><figcaption>El juego trae su propia enciclopedia (tecla H).</figcaption></figure>
@@ -275,7 +279,8 @@
             <div class="contenedor">
                 <p class="etiqueta-seccion">Los Ladrillos Corruptos</p>
                 <h2>Cada enemigo es un bug</h2>
-                <p class="parrafo">Los enemigos tienen nombre de error real de software. Si los ignoras, se multiplican.</p>
+                <p class="parrafo">Los enemigos tienen nombre de error real de software. Si los ignoras, se multiplican. Y al final espera el Rey Ladrillo.</p>
+                <img class="arte" src="docs/arte/rey.jpg" width="1600" height="893" loading="lazy" alt="El Rey Ladrillo: un gigante de ladrillos rojos con corona dorada y cara furiosa, entre fallos digitales morados.">
                 <div class="rejilla">
                     <article class="ladrillo">
                         <svg width="72" height="72" viewBox="0 0 160 160" role="img" aria-label="Bug Menor: un ladrillo rojo con cara de enojado"><rect x="8" y="8" width="144" height="144" rx="8" fill="#e53935" stroke="#111" stroke-width="6"/><rect x="11" y="124" width="138" height="25" fill="#b71c1c"/><rect x="38" y="62" width="30" height="30" fill="#fff"/><rect x="92" y="62" width="30" height="30" fill="#fff"/><rect x="54" y="68" width="14" height="22" fill="#111"/><rect x="92" y="68" width="14" height="22" fill="#111"/><path d="M30 48 L70 62 M130 48 L90 62" stroke="#111" stroke-width="8" stroke-linecap="round"/><rect x="50" y="104" width="60" height="9" fill="#111"/></svg>
@@ -315,7 +320,7 @@
                 </div>
                 <ul class="lista">
                     <li>La clasificación es humorística: no es de la ESRB ni de PEGI.</li>
-                    <li>NOOB SWARM es un <strong>proyecto estudiantil independiente</strong>. No está afiliado, patrocinado ni respaldado por Roblox Corporation; «Roblox» es una marca de su titular. Solo nos inspira la estética de los juegos de bloques.</li>
+                    <li>NOOB SWARM es un <strong>proyecto estudiantil independiente</strong>. No está afiliado, patrocinado ni respaldado por Roblox Corporation ni por The LEGO Group; sus marcas pertenecen a sus titulares. Solo nos inspira la estética de los juegos y juguetes de bloques.</li>
                     <li><strong>Sin anuncios ni compras reales.</strong> Las monedas son ficticias y solo sirven dentro del juego.</li>
                     <li><strong>Privacidad:</strong> no pedimos datos personales ni hay cuentas. Tu progreso (monedas, mejoras y mejor ola) se guarda únicamente en tu navegador, con localStorage, y no sale de tu dispositivo.</li>
                     <li>La librería del juego y la tipografía se descargan de jsDelivr y de Google Fonts, que pueden ver tu dirección IP como cualquier sitio web.</li>
@@ -336,7 +341,8 @@
                             <tr><td>Fredoka</td><td>Milena Brandão y colaboradores</td><td>SIL Open Font License 1.1</td><td>Tipografía</td></tr>
                             <tr><td>jsDelivr</td><td>Red de entrega gratuita (CDN)</td><td>Servicio gratuito</td><td>Entrega de Phaser</td></tr>
                             <tr><td>GitHub Pages</td><td>GitHub</td><td>Servicio gratuito</td><td>Alojamiento de esta página</td></tr>
-                            <tr><td>Arte, efectos y música</td><td>Creados por el equipo, con código</td><td>Propios: no hay archivos de terceros</td><td>Naves, ladrillos, planetas y sonido</td></tr>
+                            <tr><td>Arte del juego, efectos y música</td><td>Creados por el equipo, con código</td><td>Propios: no hay archivos de terceros</td><td>Naves, ladrillos, planetas y sonido</td></tr>
+                            <tr><td>Ilustraciones de la portada y la historia</td><td>Generadas con Google Gemini (IA) a partir de nuestras descripciones</td><td>Según las condiciones de Google</td><td>Página web, GDD y diapositivas</td></tr>
                             <tr><td>Diseño, lore y programación</td><td>Luis Guerrero</td><td>Proyecto estudiantil</td><td>Todo el juego</td></tr>
                             <tr><td>Asistencia con IA</td><td>Claude (Anthropic)</td><td>—</td><td>Ayuda en programación y redacción</td></tr>
                         </tbody>
@@ -348,7 +354,7 @@
 
     <footer>
         <div class="contenedor">
-            <p><a href="naves/">Jugar NOOB SWARM</a> · <a href="https://github.com/marcado993/JuegoInteractivo">Código en GitHub</a> · <a href="https://github.com/marcado993/JuegoInteractivo/blob/main/GDD.md">Documento de diseño (GDD)</a> ·<a href="neon-swarm/">Versión anterior: NEON SWARM</a></p>
+            <p><a href="naves/">Jugar NOOB SWARM</a> · <a href="https://marcado993.itch.io/noob-swarm">itch.io</a> ·<a href="https://github.com/marcado993/JuegoInteractivo">Código en GitHub</a> · <a href="https://github.com/marcado993/JuegoInteractivo/blob/main/GDD.md">Documento de diseño (GDD)</a> ·<a href="neon-swarm/">Versión anterior: NEON SWARM</a></p>
             <p>Proyecto estudiantil hecho con Phaser 3. Sin afiliación con Roblox Corporation.</p>
         </div>
     </footer>

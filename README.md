@@ -1,6 +1,6 @@
 # NOOB SWARM
 
-![Portada de NOOB SWARM](docs/portada.png)
+![Portada de NOOB SWARM](docs/arte/portada.jpg)
 
 > Un piloto noob, armado con una nave hecha de ladrillos, debe frenar al enjambre de Ladrillos Corruptos antes de que el Rey Ladrillo convierta toda la galaxia en un error 404.
 
@@ -8,6 +8,7 @@ Shooter de naves estilo juegos de bloques, hecho con **Phaser 3**. Proyecto estu
 
 - **Página del juego:** https://marcado993.github.io/JuegoInteractivo/
 - **Jugar directamente:** https://marcado993.github.io/JuegoInteractivo/naves/
+- **itch.io:** https://marcado993.itch.io/noob-swarm
 - **Documento de diseño (GDD):** [`GDD.md`](GDD.md)
 
 ## Estructura del repositorio
@@ -36,4 +37,4 @@ Luego abre http://localhost:8000/ en el navegador.
 
 ## Aviso
 
-Proyecto estudiantil independiente. No está afiliado, patrocinado ni respaldado por Roblox Corporation.
+Proyecto estudiantil independiente. No está afiliado, patrocinado ni respaldado por Roblox Corporation ni por The LEGO Group. Las ilustraciones de `docs/arte/` se generaron con Google Gemini (IA) y se retocaron para quitar el texto de marca que aparecía en la portada.
