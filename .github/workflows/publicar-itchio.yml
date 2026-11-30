@@ -1,0 +1,39 @@
+# CI/CD de NOOB SWARM: en cada push a main revisa el juego y, si itch.io esta configurado, lo publica.
+#
+# Para activar la publicacion (una sola vez):
+#   1. Crea la pagina del juego en itch.io (tipo HTML).
+#   2. Settings > Secrets and variables > Actions > Secrets:   BUTLER_CREDENTIALS = tu API key de itch.io
+#   3. Settings > Secrets and variables > Actions > Variables: ITCH_USER = tu usuario, ITCH_GAME = nombre en la URL
+#   4. En la pagina del juego en itch.io marca el archivo subido como "jugable en el navegador".
+name: Publicar en itch.io
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      BUTLER_CREDENTIALS: ${{ secrets.BUTLER_CREDENTIALS }}
+      ITCH_USER: ${{ vars.ITCH_USER }}
+      ITCH_GAME: ${{ vars.ITCH_GAME || 'noob-swarm' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Revisar que el juego este completo y sin errores de sintaxis
+        run: |
+          test -f naves/index.html
+          node --check naves/game.js
+
+      - name: Publicar en itch.io con butler
+        if: env.BUTLER_CREDENTIALS != '' && env.ITCH_USER != ''
+        uses: yeslayla/butler-publish-itchio-action@master
+        env:
+          CHANNEL: html5
+          PACKAGE: naves
+
+      - name: Avisar que falta configurar itch.io
+        if: env.BUTLER_CREDENTIALS == '' || env.ITCH_USER == ''
+        run: echo "::notice::Juego revisado. No se publico en itch.io porque faltan BUTLER_CREDENTIALS o ITCH_USER."

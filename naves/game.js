@@ -4,6 +4,7 @@ const VIEW_W = 800, VIEW_H = 600;
 const WORLD_W = 2400, WORLD_H = 1800;
 const FONT = '"Fredoka", "Trebuchet MS", Verdana, sans-serif';
 const WORLD_COLORS = [0x0b1030, 0x240b3a, 0x0b3a3a, 0x3a240b, 0x3a0b1c];
+const PALETTE_WIN = [0xffd54a, 0x4fc3f7, 0xff5252, 0x39d353, 0xffffff];
 
 const SHIPS = [
     { name: 'Nave Noob', c: 0x1e88e5, cost: 0, hp: 100, spd: 300, pat: 1, rate: 260 },
@@ -53,6 +54,9 @@ const QUIPS = [
     '«"Funciona en mi computadora" no es una estrategia.»'
 ];
 let codexObjs = [], codexPageObjs = [], codexOnClose = null, codexTitle, codexPageText, codexNext;
+let pauseObjs = [], victoryObjs = [];
+const WIN_WAVE = 25;                                        // vencer al jefe de esta ola es la victoria
+const worldLabel = n => n > WIN_WAVE ? 'Modo infinito' : 'Mundo ' + Math.max(1, Math.ceil(n / 5));
 
 // ---------- Progreso guardado ----------
 let save = { coins: 0, bestWave: 0, dmg: 0, rate: 0, hp: 0, speed: 0, magnet: 0, ship: 0, owned: [true, false, false, false, false, false], seenIntro: false };
@@ -332,10 +336,12 @@ function create() {
     planets = []; shopObjs = []; shopRows = []; shipBoxes = []; menuObjs = []; overObjs = [];
     hud = {}; dashBtn = null;                       // se recrean en cada escena (al reaparecer la escena se reinicia)
     codexObjs = []; codexPageObjs = []; codexOnClose = null;
+    pauseObjs = []; victoryObjs = []; sc.time.paused = false;
     S = {
         state: started ? 'play' : 'menu', hp: maxHpOf(), wave: 0, toSpawn: 0, spawnT: 0, waitNext: false, combo: 0, comboT: 0,
         kills: 0, runCoins: 0, fireT: 0, dashT: 0, dashCd: 0, invuln: 0, face: new Phaser.Math.Vector2(1, 0), dashVec: new Phaser.Math.Vector2(),
-        shopOpen: false, codexOpen: false, codexPage: 0, codexClosedAt: -1e9, btnTap: false, boss: null, overAt: 0, dirtyAt: 0, theme: 0
+        shopOpen: false, codexOpen: false, codexPage: 0, codexClosedAt: -1e9, btnTap: false, boss: null, overAt: 0, dirtyAt: 0, theme: 0,
+        paused: false, victoryAt: 0
     };
 
     sc.physics.world.setBounds(0, 0, WORLD_W, WORLD_H);
@@ -358,7 +364,7 @@ function create() {
     sc.cameras.main.setBounds(0, 0, WORLD_W, WORLD_H);
     sc.cameras.main.startFollow(player, true, 0.1, 0.1);
     cursors = sc.input.keyboard.createCursorKeys();
-    keys = sc.input.keyboard.addKeys('W,A,S,D,SPACE,E,H,M,ESC,ONE,TWO,THREE,FOUR,FIVE');
+    keys = sc.input.keyboard.addKeys('W,A,S,D,SPACE,E,H,M,P,Q,ESC,ONE,TWO,THREE,FOUR,FIVE');
 
     enemies = sc.physics.add.group();
     bullets = sc.physics.add.group();
@@ -406,7 +412,7 @@ function buildHud() {
     hud.coins = T(50, 90, '0', 24, '#ffd54a');
     hud.hp = T(130, 55, '', 18, '#ffffff', 0.5, 0);
     hud.combo = T(VIEW_W - 16, 112, '', 22, '#7bed9f', 1, 0);
-    hud.hint = T(16, VIEW_H - 36, 'E: fábrica · H: historia', 20, '#ffffff').setAlpha(0.85);
+    hud.hint = T(16, VIEW_H - 36, 'E: fábrica · H: historia · P: pausa', 20, '#ffffff').setAlpha(0.85);
     hud.bossName = T(VIEW_W / 2, 26, '', 20, '#ff8a80', 0.5, 0);
     hud.all = sc.children.list.slice(before);
     hud.all.forEach(o => o.setVisible(false));
@@ -440,7 +446,7 @@ function drawHud() {
         g.lineStyle(2, 0xffffff, 0.6); g.strokeRoundedRect(bx, by, bw, 16, 6);
     }
     hud.bossName.setText(S.boss && S.boss.active ? S.boss.bossName : '');
-    hud.wave.setText('MUNDO ' + Math.max(1, Math.ceil(S.wave / 5)) + ' · OLA ' + S.wave);
+    hud.wave.setText(worldLabel(S.wave).toUpperCase() + ' · OLA ' + S.wave);
     hud.hp.setText(Math.max(0, Math.ceil(S.hp)) + ' / ' + maxHpOf());
     hud.coins.setText(String(save.coins));
     hud.combo.setText(S.combo >= 2 ? 'COMBO ' + S.combo + (coinMult() > 1 ? '  ·  MONEDAS x' + coinMult() : '') : '');
@@ -457,6 +463,9 @@ function buildTouch() {
     const shop = sc.add.circle(VIEW_W - 36, 170, 26, 0xffd54a, 0.25).setStrokeStyle(4, 0xffd54a).setScrollFactor(0).setDepth(110).setInteractive();
     T(VIEW_W - 36, 170, '$', 30, '#ffd54a', 0.5, 0.5).setDepth(111);
     shop.on('pointerdown', () => toggleShop());
+    const pause = sc.add.circle(VIEW_W - 36, 232, 26, 0xffffff, 0.2).setStrokeStyle(4, 0xffffff).setScrollFactor(0).setDepth(110).setInteractive();
+    T(VIEW_W - 36, 232, 'II', 24, '#ffffff', 0.5, 0.5).setDepth(111);
+    pause.on('pointerdown', () => togglePause());
     hud.hint.setVisible(false);
 }
 
@@ -519,7 +528,7 @@ function toggleShop() {
     S.shopOpen = !S.shopOpen;
     shopObjs.forEach(o => o.setVisible(S.shopOpen));
     if (S.shopOpen) { sc.physics.pause(); refreshShop(); sfx('buy'); }
-    else if (S.state === 'play') sc.physics.resume();
+    else if (S.state === 'play' && !S.paused) sc.physics.resume();
 }
 
 function buy(key) {
@@ -551,7 +560,7 @@ function showMenu() {
     menuObjs = [t, go,
         T(VIEW_W / 2, 186, 'Defiende la Baseplate Galáctica del Rey Ladrillo', 26, '#ffffff', 0.5, 0.5),
         T(VIEW_W / 2, 240, '← →  ↑ ↓  o  WASD  mover        ESPACIO  dash', 20, '#ffffff', 0.5, 0.5),
-        T(VIEW_W / 2, 268, 'Disparas solo · junta monedas · E fábrica · M silencio', 20, '#ffffff', 0.5, 0.5),
+        T(VIEW_W / 2, 268, 'Disparas solo · E fábrica · P pausa · M silencio', 20, '#ffffff', 0.5, 0.5),
         T(VIEW_W / 2, 330, save.bestWave ? 'MEJOR: OLA ' + save.bestWave : '', 26, '#ffb347', 0.5, 0.5),
         T(VIEW_W / 2, 380, save.coins ? save.coins + ' monedas · pulsa E para la fábrica' : '', 20, '#ffd54a', 0.5, 0.5)
     ];
@@ -672,7 +681,7 @@ function closeCodex() {
     S.codexOpen = false; S.codexClosedAt = sc.time.now;
     codexObjs.forEach(o => o.destroy()); codexPageObjs.forEach(o => o.destroy());
     codexObjs = []; codexPageObjs = [];
-    if (S.state === 'play') sc.physics.resume();
+    if (S.state === 'play' && !S.paused) sc.physics.resume();
     const cb = codexOnClose; codexOnClose = null;
     if (cb) cb();
 }
@@ -715,9 +724,69 @@ function startWave(n) {
         spawnBoss();
     } else {
         const firstOfWorld = (n - 1) % 5 === 0;
-        banner('OLA ' + n, firstOfWorld ? 'Mundo ' + Math.ceil(n / 5) + ': ' + w.name : 'Mundo ' + Math.ceil(n / 5) + ' · ' + w.name, '#ffd54a');
+        banner('OLA ' + n, worldLabel(n) + (firstOfWorld && n <= WIN_WAVE ? ': ' : ' · ') + w.name, '#ffd54a');
         sfx('wave');
     }
+}
+
+// ---------- Pausa y victoria ----------
+function hideBanner() {
+    if (!hud.banner) return;
+    sc.tweens.killTweensOf([hud.banner, hud.bannerSub]);
+    hud.banner.setAlpha(0); hud.bannerSub.setAlpha(0);
+}
+
+function togglePause() {
+    if (S.state !== 'play' || S.shopOpen || S.codexOpen) return;
+    S.paused = !S.paused;
+    if (music.on && !muted) music.gain.gain.setTargetAtTime(S.paused ? 0.1 : MUSIC_VOL, actx.currentTime, 0.1);
+    if (!S.paused) {
+        pauseObjs.forEach(o => o.destroy()); pauseObjs = [];
+        sc.physics.resume(); sc.time.paused = false;
+        return;
+    }
+    sc.physics.pause(); sc.time.paused = true;
+    hideBanner();
+    const button = (y, label, action) => {
+        const b = T(VIEW_W / 2, y, label, 28, '#ffffff', 0.5, 0.5).setDepth(151).setInteractive({ useHandCursor: true });
+        b.on('pointerover', () => b.setColor('#ffd54a'));
+        b.on('pointerout', () => b.setColor('#ffffff'));
+        b.on('pointerdown', action);
+        return b;
+    };
+    pauseObjs = [
+        sc.add.rectangle(VIEW_W / 2, VIEW_H / 2, VIEW_W, VIEW_H, 0x000000, 0.7).setScrollFactor(0).setDepth(150),
+        T(VIEW_W / 2, 150, 'PAUSA', 84, '#ffd54a', 0.5, 0.5).setDepth(151),
+        button(260, 'Continuar  (P o ESC)', () => togglePause()),
+        button(310, 'La Fábrica  (E)', () => toggleShop()),
+        button(360, 'Historia y personajes  (H)', () => openCodex(0)),
+        button(410, 'Menú principal  (Q)', () => quitToMenu()),
+        T(VIEW_W / 2, 480, 'M: silenciar · tu progreso se guarda solo', 18, '#b0bec5', 0.5, 0.5).setDepth(151)
+    ];
+}
+
+function quitToMenu() {
+    musicStop(); persist();
+    started = false; sc.time.paused = false;
+    sc.scene.restart();
+}
+
+function showVictory() {
+    S.state = 'victory'; S.victoryAt = sc.time.now;
+    save.won = true; persist();
+    sc.physics.pause(); sfx('win');
+    hideBanner();
+    drawHud();
+    PALETTE_WIN.forEach(c => burst(player.x, player.y, c, 20));
+    victoryObjs = [
+        sc.add.rectangle(VIEW_W / 2, VIEW_H / 2, VIEW_W, VIEW_H, 0x000000, 0.75).setScrollFactor(0).setDepth(150),
+        T(VIEW_W / 2, 140, '¡BASEPLATE SALVADA!', 58, '#ffd54a', 0.5, 0.5).setDepth(151),
+        T(VIEW_W / 2, 220, 'Venciste al Rey Ladrillo Supremo:\nel Maestro Brick vuelve a ser él.', 26, '#ffffff', 0.5, 0.5).setDepth(151).setAlign('center'),
+        T(VIEW_W / 2, 300, '+' + S.runCoins + ' monedas · ' + S.kills + ' ladrillos destruidos', 22, '#7bed9f', 0.5, 0.5).setDepth(151),
+        T(VIEW_W / 2, 370, '«Probaste, fallaste, corregiste: ahora sí se puede desplegar.»', 20, '#9fd8ff', 0.5, 0.5).setDepth(151),
+        T(VIEW_W / 2, 400, '— Capitana Compila', 16, '#4fc3f7', 0.5, 0.5).setDepth(151),
+        T(VIEW_W / 2, 490, 'ESPACIO O TOCA PARA SEGUIR EN MODO INFINITO', 24, '#ffffff', 0.5, 0.5).setDepth(151)
+    ];
 }
 
 // ---------- Enemigos ----------
@@ -880,6 +949,7 @@ function tryDash() {
 
 function gameOver() {
     S.state = 'over'; S.overAt = sc.time.now; S.hp = 0;
+    hideBanner();
     drawHud();
     musicStop();
     sfx('over');
@@ -930,6 +1000,20 @@ function update(time, delta) {
     if (J(keys.E) || (S.shopOpen && J(keys.ESC))) toggleShop();
     if (S.shopOpen) {
         [keys.ONE, keys.TWO, keys.THREE, keys.FOUR, keys.FIVE].forEach((k, i) => { if (J(k)) buy(UPG[i].key); });
+        return;
+    }
+    if (S.paused) {
+        if (J(keys.P) || J(keys.ESC)) togglePause();
+        else if (J(keys.Q)) quitToMenu();
+        return;
+    }
+    if (S.state === 'play' && (J(keys.P) || J(keys.ESC))) { togglePause(); return; }
+    if (S.state === 'victory') {
+        if (time - S.victoryAt > 1200 && (J(keys.SPACE) || sc.input.activePointer.isDown)) {
+            victoryObjs.forEach(o => o.destroy()); victoryObjs = [];
+            S.state = 'play'; sc.physics.resume();
+            startWave(S.wave + 1);
+        }
         return;
     }
     if (S.state === 'menu') {
@@ -1026,6 +1110,7 @@ function update(time, delta) {
         S.hp = Math.min(maxHpOf(), S.hp + 15);
         if (S.wave > save.bestWave) save.bestWave = S.wave;
         persist();
+        if (S.wave === WIN_WAVE) { showVictory(); return; }
         banner('OLA SUPERADA', '+' + bonus + ' monedas', '#39d353');
         sfx('win');
         sc.time.delayedCall(2400, () => { if (S.state === 'play') startWave(S.wave + 1); });

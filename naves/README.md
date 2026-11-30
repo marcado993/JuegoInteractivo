@@ -15,12 +15,14 @@ La historia completa, los personajes y los mundos están en [`LORE.md`](LORE.md)
 | Disparo | Automático al enemigo más cercano | Automático |
 | La Fábrica (tienda) | E (teclas 1-5 compran mejoras) | Botón `$` |
 | Historia y personajes | H | Texto «H» del menú |
+| Pausa | P o ESC | Botón `II` |
 | Silenciar | M | - |
 
 ## Cómo se juega
 
 - Sobrevive a oleadas de Ladrillos Corruptos: Bug Menor, Condición de Carrera, Spam y Deuda Técnica.
 - Cada 5 olas hay un jefe (el Rey Ladrillo en una versión distinta) y cambia el mundo.
+- Ganas al superar la ola 25; después puedes seguir en modo infinito.
 - Los enemigos sueltan monedas; encadena muertes para el combo (hasta x3 monedas). Los bloques verdes curan.
 - Al morir (¡OOF!) conservas tus monedas y mejoras: gasta en la Fábrica Automática y vuelve más fuerte.
 - La Fábrica: daño, cadencia, vida, velocidad e imán de monedas, y 6 naves con estadísticas distintas (hasta la Arcoíris).

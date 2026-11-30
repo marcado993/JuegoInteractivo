@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 220" width="1000" height="220" font-family="Verdana, Arial, sans-serif" font-size="15">
+  <title>Paleta de colores de NOOB SWARM</title>
+  <rect width="1000" height="220" fill="#ffffff"/>
+  <g stroke="#111111" stroke-width="4">
+    <rect x="12" y="12" width="180" height="120" rx="12" fill="#0b1030"/>
+    <rect x="212" y="12" width="180" height="120" rx="12" fill="#ffd54a"/>
+    <rect x="412" y="12" width="180" height="120" rx="12" fill="#e53935"/>
+    <rect x="612" y="12" width="180" height="120" rx="12" fill="#4fc3f7"/>
+    <rect x="812" y="12" width="176" height="120" rx="12" fill="#39d353"/>
+  </g>
+  <g fill="#111111" text-anchor="middle" font-weight="bold">
+    <text x="102" y="164">#0B1030</text><text x="302" y="164">#FFD54A</text><text x="502" y="164">#E53935</text><text x="702" y="164">#4FC3F7</text><text x="900" y="164">#39D353</text>
+  </g>
+  <g fill="#333333" text-anchor="middle" font-size="13">
+    <text x="102" y="188">Noche espacial</text><text x="102" y="206">fondo</text>
+    <text x="302" y="188">Amarillo ladrillo</text><text x="302" y="206">títulos y monedas</text>
+    <text x="502" y="188">Rojo corrupto</text><text x="502" y="206">peligro y jefe</text>
+    <text x="702" y="188">Cian Debug</text><text x="702" y="206">héroe y mentora</text>
+    <text x="900" y="188">Verde vida</text><text x="900" y="206">curación y logros</text>
+  </g>
+</svg>
